@@ -35,4 +35,6 @@ if ($LASTEXITCODE -ne 0) {
     throw "File transfer failed"
 }
 
+ssh $SERVER "chmod 755 $REMOTE_DIR $REMOTE_DIR/assets; find $REMOTE_DIR -type f -exec chmod 644 {} \;"
+
 Write-Host "=== Deployment completed ==="
